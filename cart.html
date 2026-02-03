@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart | Urban Threads</title>
+
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+  <h1>Urban Threads</h1>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    </li>
+    <span id="userEmail" style="color:white;"></span>
+    <a href="login.html" id="loginLink">Login</a>
+    <a href="#" id="logoutLink" style="display:none;">Logout</a>
+  </ul>
+</nav>
+
+
+  <main>
+    <h1>Your Shopping Cart</h1>
+
+    <div id="cartItems"></div>
+
+    <h2 id="total"></h2>
+  </main>
+
+  <!-- SCRIPTS -->
+  <script type="module" src="JS/firebase.js"></script>
+  <script type="module" src="JS/auth.js"></script>
+  <script type="module" src="JS/navbar.js"></script>
+  <script type="module" src="JS/cart.js"></script>
+  <script type="module" src="JS/cartCount.js"></script>
+ 
+</body>
+</html>

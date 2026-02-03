@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | Urban Threads</title>
+
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+<div class="auth-container">
+  <h2>Urban Threads</h2>
+
+  <input type="email" id="email" placeholder="Email" />
+  <input type="password" id="password" placeholder="Password" />
+
+  <button id="loginBtn">Login</button>
+  <button id="signupBtn" class="alt-btn">Create Account</button>
+
+  <p id="message"></p>
+</div>
+
+<!-- Firebase init -->
+<script type="module" src="JS/firebase.js"></script>
+
+<!-- Auth logic -->
+<script type="module" src="JS/auth.js"></script>
+
+<!-- Page controller -->
+<script type="module">
+  import { signup, login } from "./JS/auth.js";
+
+  const email = document.getElementById("email");
+  const password = document.getElementById("password");
+  const message = document.getElementById("message");
+
+  document.getElementById("signupBtn").addEventListener("click", async () => {
+    try {
+      await signup(email.value, password.value);
+      message.textContent = "Account created successfully!";
+    } catch (err) {
+      message.textContent = err.message;
+    }
+  });
+
+  document.getElementById("loginBtn").addEventListener("click", async () => {
+    try {
+      await login(email.value, password.value);
+      window.location.href = "index.html";
+    } catch (err) {
+      message.textContent = err.message;
+    }
+  });
+</script>
+
+</body>
+</html>
